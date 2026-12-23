@@ -1,4 +1,4 @@
-const userSchema = require("../../models/user/user_model");
+const userSchema = require("../../models/user_model");
 const jwt = require("jsonwebtoken");
 const crypt = require("bcrypt");
 const resToFront = require("../../helpers/resToFront");

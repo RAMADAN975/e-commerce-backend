@@ -9,9 +9,11 @@ const port = process.env.PORT;
 const connectDB = require("./config/db");
 connectDB();
 
-const users_routes = require("./routes/users_route");
+const user_routes = require("./routes/users_route");
+const product_routes = require("./routes/product_route");
 
-app.use("/api/v1/user", users_routes);
+app.use("/api/v1/user", user_routes);
+app.use("/api/v1/product", product_routes);
 
 app.get("/api/v1", (req, res) => {
   res.json({

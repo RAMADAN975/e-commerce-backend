@@ -1,4 +1,4 @@
-const userSchema = require("../../models/user/user_model");
+const userSchema = require("../../models/user_model");
 const resToFront = require("../../helpers/resToFront");
 
 const getAllUsers = async (req, res) => {

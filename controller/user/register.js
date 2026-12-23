@@ -1,20 +1,36 @@
-const userSchema = require("../../models/user/user_model");
+const userSchema = require("../../models/user_model");
 const crypt = require("bcrypt");
 
 const resToFront = require("../../helpers/resToFront");
 
 const register = async (req, res) => {
   try {
-    const { name, email, password, phone, address } = req.body;
+    const { name, email, password, phone, address, role } = req.body;
 
     const checkUser = await userSchema.findOne({ email });
 
     if (checkUser) {
-      return res.status(400).json(resToFront(400, "check your email"));
+      return res.status(400).json(resToFront(400, "check your email", null));
     }
 
-    if (!name || !email || !password || !phone) {
-      return res.status(400).json(resToFront(400, "All fields required"));
+    if (!name) {
+      return res
+        .status(400)
+        .json(resToFront(400, "name field is  required", null));
+    }
+
+    if (!email) {
+      return res
+        .status(400)
+        .json(resToFront(400, "email field is  required", null));
+    }
+    if (!password) {
+      return res.json(resToFront(400, "password field is  required", null));
+    }
+    if (!phone) {
+      return res
+        .status(400)
+        .json(resToFront(400, "phone field is  required", null));
     }
 
     const hashedPassword = await crypt.hash(password, 8);
@@ -25,6 +41,7 @@ const register = async (req, res) => {
       password: hashedPassword,
       phone,
       address,
+      role,
     });
 
     return res.status(201).json(resToFront(201, "register success", user));
