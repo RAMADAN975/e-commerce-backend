@@ -38,10 +38,6 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
-    Blocked: {
-      type: Boolean,
-      default: false,
-    },
   },
   {
     timestamps: true,

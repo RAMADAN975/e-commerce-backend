@@ -1,14 +1,16 @@
 const express = require("express");
-const register = require("../controller/user/register");
-const login = require("../controller/user/login");
 const getAllUsers = require("../controller/user/getAllUsers");
 const checkAuth = require("../middleware/checkAuth");
 const checkRole = require("../middleware/checkRole");
+const getSingleUser = require("../controller/user/getSingleUser");
+const updateUser = require("../controller/user/updateUser");
+const fakeDeleteUser = require("../controller/user/fakeDeleteUser");
 
 const router = express.Router();
 
-router.post("/register", register);
-router.post("/login", login);
 router.get("/getAll", checkAuth, checkRole, getAllUsers);
+router.get("/:id", checkAuth, getSingleUser);
+router.put("/update/:id", checkAuth, checkRole, updateUser);
+router.patch("/delete/:id", checkAuth, checkRole, fakeDeleteUser);
 
 module.exports = router;
