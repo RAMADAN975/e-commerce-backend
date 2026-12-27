@@ -1,7 +1,7 @@
 const productSchema = require("../../models/product_model");
 const resToFront = require("../../helpers/resToFront");
 
-const getProductById = async (req, res, next) => {
+const getProductById = async (req, res) => {
   try {
     const { id } = req.params;
     const getproduct = await productSchema.findById(id);

@@ -1,7 +1,7 @@
 const resToFront = require("../helpers/resToFront");
 
 const checkRole = async (req, res, next) => {
-  if (req.res && req.user.role == "admin") {
+  if (req.user && req.user.role == "admin") {
     next();
   } else {
     return res

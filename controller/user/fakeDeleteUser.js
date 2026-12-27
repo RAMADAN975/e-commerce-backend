@@ -14,7 +14,7 @@ const fakeDeleteUser = async (req, res) => {
     );
 
     if (!user) {
-      return res.status(404).json(resToFront(404, " user not found", null));
+      return res.status(404).json(resToFront(404, "user not found", null));
     }
     return res.status(200).json(resToFront(200, "User deactivated", user));
   } catch (err) {
