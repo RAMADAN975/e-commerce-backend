@@ -1,10 +1,21 @@
 const userSchema = require("../../models/user_model");
 const resToFront = require("../../helpers/resToFront");
+const bcrypt = require("bcrypt");
 
 const updateUser = async (req, res) => {
   try {
     const { id } = req.params;
-    const update = await userSchema.findByIdAndUpdate(id, req.body, {
+    const { password, ...updateData } = req.body;
+
+    if (password !== undefined) {
+      if (typeof password !== "string" || password.trim() === "") {
+        return res.status(400).json(resToFront(400, "Invalid password", null));
+      }
+
+      const hashed = await bcrypt.hash(password, 8);
+      updateData.password = hashed;
+    }
+    const update = await userSchema.findByIdAndUpdate(id, updateData, {
       returnDocument: "after",
       runValidators: true,
     });
