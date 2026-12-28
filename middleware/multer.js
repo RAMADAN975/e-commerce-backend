@@ -6,7 +6,7 @@ const storage = new CloudinaryStorage({
   cloudinary,
   params: {
     folder: "e-commerce/products",
-    allowed_formats: ["jpg", "jpeg", "png", "WebP"],
+    allowed_formats: ["jpg", "jpeg", "png", "WebP", "aviv"],
   },
 });
 

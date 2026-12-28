@@ -12,8 +12,8 @@ const router = express.Router();
 
 router.post("/add", upload.single("images"), createProducts);
 router.get("/getAll", getAllProducts);
-router.get("/:id", getProductById);
-router.patch("/:id", checkAuth, checkRole, updateProduct);
-router.delete("/:id", checkAuth, checkRole, deleteProduct);
+router.get("/getSingle/:id", getProductById);
+router.patch("/edit/:id", checkAuth, checkRole, updateProduct);
+router.delete("/delete:id", checkAuth, checkRole, deleteProduct);
 
 module.exports = router;

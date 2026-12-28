@@ -4,7 +4,7 @@ const Product = require("../../models/product_model");
 
 const addToCart = async (req, res) => {
   try {
-    const { productID, quantity } = req.body;
+    const { productID } = req.body;
     const userID = req.user.id || req.user._id;
 
     const productCart = await Product.findById(productID);

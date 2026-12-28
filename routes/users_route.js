@@ -9,7 +9,7 @@ const fakeDeleteUser = require("../controller/user/fakeDeleteUser");
 const router = express.Router();
 
 router.get("/getAll", checkAuth, checkRole, getAllUsers);
-router.get("/:id", checkAuth, getSingleUser);
+router.get("/getSingle/:id", checkAuth, getSingleUser);
 router.put("/update/:id", checkAuth, checkRole, updateUser);
 router.patch("/delete/:id", checkAuth, checkRole, fakeDeleteUser);
 
