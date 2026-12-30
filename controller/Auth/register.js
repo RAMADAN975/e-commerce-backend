@@ -5,7 +5,7 @@ const resToFront = require("../../helpers/resToFront");
 
 const register = async (req, res) => {
   try {
-    const { name, email, password, phone, address, role } = req.body;
+    const { name, email, password, phone, address } = req.body;
 
     const checkUser = await userSchema.findOne({ email });
 
@@ -40,8 +40,8 @@ const register = async (req, res) => {
       email,
       password: hashedPassword,
       phone,
+      gender,
       address,
-      role,
     });
 
     return res.status(201).json(resToFront(201, "register success", user));
